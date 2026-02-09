@@ -1,0 +1,250 @@
+<!-- Page d’introduction -->
+<div id="introPage" class="page">
+  <h1>Bienvenue 💖</h1>
+  <p>
+    Sur ce site, tu ne verras pas beaucoup de choses, mais et alors ? Quel est ton problème si tu ne le fais pas ? Tu veux te battre ? Voilà ce que je pensais haha.<br>
+    Si tu es intéressée, viens voir mon côté tendre en cochant les cases suivantes pour montrer que tu as lu et accepté tout.
+  </p>
+  <div class="checkboxes">
+    <label><input type="checkbox" class="agree"> J'ai lu et compris</label><br>
+    <label><input type="checkbox" class="agree"> J'accepte les règles</label><br>
+    <label><input type="checkbox" class="agree"> Je veux continuer</label>
+  </div>
+  <button id="continueBtn" disabled>Continuer</button>
+</div>
+
+<!-- Page Valentine -->
+<div id="valentinePage" class="page" style="display:none;">
+  <h1>Veux-tu être ma Valentine ? 😘</h1>
+  <div class="buttons">
+    <button id="yesBtn">OUI</button>
+    <button id="noBtn">NON</button>
+  </div>
+  <p id="response"></p>
+  <img id="yesImg" src="https://i.pinimg.com/236x/28/15/43/281543646579478.jpg" alt="Image OUI">
+  <img id="noImg" src="https://i.pinimg.com/236x/49/53/96/49539664649535373.jpg" alt="Image NON">
+</div>
+
+<!-- Page Quiz -->
+<div id="quizPage" class="page" style="display:none;">
+  <h1>Maintenant nous allons faire un jeu de questions à choix multiples 😄</h1>
+  <p>Si tu obtiens toutes les questions correctement, nous sommes faits l’un pour l’autre 💖</p>
+  
+  <form id="quizForm">
+    <div class="question">
+      <p>Q1 : Quel est mon prénom ?</p>
+      <label><input type="radio" name="q1" value="Ntsoa"> Ntsoa</label><br>
+      <label><input type="radio" name="q1" value="Ryan"> Ryan</label><br>
+      <label><input type="radio" name="q1" value="Itsalo"> Itsalo</label>
+    </div>
+
+    <div class="question">
+      <p>Q2 : Quand est mon anniversaire ?</p>
+      <label><input type="radio" name="q2" value="29 Juin 2006"> 29 Juin 2006</label><br>
+      <label><input type="radio" name="q2" value="Juin 29 2006"> Juin 29 2006</label><br>
+      <label><input type="radio" name="q2" value="Tout ce qui précède"> Tout ce qui précède</label>
+    </div>
+
+    <div class="question">
+      <p>Q3 : Quel est mon plat préféré ?</p>
+      <label><input type="radio" name="q3" value="Burgers"> Burgers</label><br>
+      <label><input type="radio" name="q3" value="Sushi"> Sushi</label><br>
+      <label><input type="radio" name="q3" value="TOI"> TOI</label>
+    </div>
+
+    <div class="question" id="q4">
+      <p>Q4 : Lequel des suivants est un polynôme ?</p>
+      <label><input type="radio" name="q4" value="A"> 3x² + 2x − 5</label><br>
+      <label><input type="radio" name="q4" value="B"> 1/x + 4x</label><br>
+      <label><input type="radio" name="q4" value="C"> x + 2/x + 2</label><br>
+      <label><input type="radio" name="q4" value="D"> 5/x + 3</label>
+    </div>
+
+    <button type="button" id="submitQuiz">Soumettre</button>
+  </form>
+</div>
+
+<!-- Page Félicitations -->
+<div id="congratsPage" class="page" style="display:none;">
+  <h1>WAOW tu as réussi, nous sommes âmes sœurs 💖</h1>
+  <button id="nextBtn">Next Page</button>
+</div>
+
+<!-- Page finale -->
+<div id="finalPage" class="page" style="display:none;">
+  <h1>Alors c’est vrai que tu as toujours raison wowww 😏</h1>
+</div>
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  height: 100%;
+  width: 100%;
+  background: url('https://i.pinimg.com/736x/93/59/11/9359111721197275.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page {
+  text-align: center;
+  background: rgba(255, 240, 245, 0.9);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  max-width: 600px;
+}
+
+button {
+  padding: 15px 30px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  position: relative;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+#yesBtn {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background-color: #ccc;
+}
+
+#yesImg, #noImg {
+  position: absolute;
+  width: 60px;
+  display: none;
+}
+
+#response {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.checkboxes {
+  margin: 20px 0;
+  text-align: left;
+}
+
+#continueBtn:disabled, #submitQuiz:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.question {
+  margin: 20px 0;
+  text-align: left;
+}
+// --- INTRO ---
+const checkboxes = document.querySelectorAll('.agree');
+const continueBtn = document.getElementById('continueBtn');
+const introPage = document.getElementById('introPage');
+const valentinePage = document.getElementById('valentinePage');
+
+checkboxes.forEach(cb => {
+  cb.addEventListener('change', () => {
+    continueBtn.disabled = ![...checkboxes].every(ch => ch.checked);
+  });
+});
+
+continueBtn.addEventListener('click', () => {
+  introPage.style.display = 'none';
+  valentinePage.style.display = 'block';
+});
+
+// --- VALENTINE PAGE ---
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const response = document.getElementById('response');
+const yesImg = document.getElementById('yesImg');
+const noImg = document.getElementById('noImg');
+
+const noMessages = [
+  "oh non aide",
+  "elle arrive pour moi",
+  "choisis juste oui",
+  "à l'aide !",
+  "belle mais lente haha",
+  "MIMIMIMI",
+  "AHHHH"
+];
+
+noBtn.textContent = "NON";
+
+yesBtn.addEventListener('mousemove', (e) => {
+  yesImg.style.display = 'block';
+  yesImg.style.top = (e.clientY - 30) + 'px';
+  yesImg.style.left = (e.clientX + 20) + 'px';
+});
+
+yesBtn.addEventListener('mouseleave', () => {
+  yesImg.style.display = 'none';
+});
+
+yesBtn.addEventListener('click', () => {
+  valentinePage.style.display = 'none';
+  quizPage.style.display = 'block';
+});
+
+noBtn.addEventListener('mouseenter', () => {
+  const msg = noMessages[Math.floor(Math.random() * noMessages.length)];
+  noBtn.textContent = msg;
+
+  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+
+  noImg.style.display = 'block';
+  noImg.style.left = (x + noBtn.offsetWidth + 10) + 'px';
+  noImg.style.top = y + 'px';
+});
+
+noBtn.addEventListener('mouseleave', () => {
+  noImg.style.display = 'none';
+});
+
+// --- QUIZ ---
+const quizPage = document.getElementById('quizPage');
+const submitQuiz = document.getElementById('submitQuiz');
+const congratsPage = document.getElementById('congratsPage');
+const finalPage = document.getElementById('finalPage');
+const nextBtn = document.getElementById('nextBtn');
+
+submitQuiz.addEventListener('click', () => {
+  const form = document.getElementById('quizForm');
+  const questions = ['q1','q2','q3','q4'];
+
+  // Vérifier si toutes les questions ont été cochées
+  let allAnswered = questions.every(q => form.querySelector(`input[name="${q}"]:checked`));
+  
+  if(!allAnswered){
+    const encouragement = ["Essaye encore !", "Tu peux le faire !", "Tu dois répondre à toutes les questions !"];
+    alert(encouragement[Math.floor(Math.random() * encouragement.length)]);
+    return;
+  }
+
+  // --- TOUTES LES REPONSES SONT CONSIDEREES CORRECTES ---
+  quizPage.style.display = 'none';
+  congratsPage.style.display = 'block';
+});
+
+// --- PAGE FINALE ---
+nextBtn.addEventListener('click', () => {
+  congratsPage.style.display = 'none';
+  finalPage.style.display = 'block';
+});
